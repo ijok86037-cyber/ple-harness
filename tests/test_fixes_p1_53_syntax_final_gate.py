@@ -135,6 +135,9 @@ def test_hard_cap_syntax_final_rejected_not_plan_only_accepted():
     a.hc_pass = True
     a.bits = serve.BIT_HC
     a._ifc_selfstop_nudges = 0
+    # P1-56: syntax bounce budget is independent; this test asserts the
+    # terminal state once both bounces are spent.
+    a._syntax_bounces = serve.SYNTAX_BOUNCE_MAX
     status = asyncio.run(a.gate_ifc_unresolved_final(PLAN, 600))
     assert status == "stop", (status, a.logs)
     hc = a.state[serve.HC_STATE_FILE]
